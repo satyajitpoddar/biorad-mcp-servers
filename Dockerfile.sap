@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Copy application files
+COPY sap_mock_http_server.py .
+COPY mock_sap_data.db .
+
+# Install dependencies
+RUN pip install --no-cache-dir flask==3.0.0 flask-cors==4.0.0
+
+# Expose port (Code Engine uses PORT env variable)
+EXPOSE 8080
+
+# Run application - Code Engine will set PORT env variable
+CMD ["python", "sap_mock_http_server.py"]
